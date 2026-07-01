@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>scarface@portifolio</title>
+<style>
+  :root{
+    --bg: #0b0a08;
+    --surface: #15120c;
+    --line: #3a2f1d;
+    --amber: #ffb454;
+    --amber-dim: #a8763a;
+    --text: #e8dcc4;
+    --text-dim: #8a7c62;
+    --font-mono: 'IBM Plex Mono', 'Fira Code', 'Courier New', monospace;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* leve efeito CRT */
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    pointer-events:none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,180,84,0.025) 0px,
+      rgba(255,180,84,0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    z-index: 2;
+  }
+
+  body::after{
+    content:"";
+    position: fixed;
+    inset:0;
+    pointer-events:none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+    z-index: 3;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .term{
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 0 40px rgba(255,180,84,0.06), inset 0 0 60px rgba(255,180,84,0.02);
+    overflow: hidden;
+  }
+
+  .term-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: #100d09;
+  }
+
+  .dot{ width:10px; height:10px; border-radius:50%; background: #3a2f1d; }
+
+  .term-title{
+    margin-left: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.03em;
+  }
+
+  .term-body{
+    padding: 28px 26px 32px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+  }
+
+  .term-line{ color: var(--text-dim); margin-bottom: 4px; }
+  .prompt{ color: var(--amber-dim); }
+
+  .type-out{
+    color: var(--amber);
+    display:inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--amber);
+    width: 0;
+    animation: type 1.6s steps(28,end) forwards 0.3s,
+               blink 0.85s step-end infinite 0.3s;
+  }
+
+  @keyframes type{ to{ width: 28ch; } }
+  @keyframes blink{ 50%{ border-color: transparent; } }
+
+  .term-output{
+    margin-top: 18px;
+    opacity: 0;
+    animation: fade-in 0.6s ease forwards 2s;
+  }
+
+  @keyframes fade-in{ to{ opacity:1; } }
+
+  h1{
+    font-family: var(--font-mono);
+    font-size: clamp(24px, 4vw, 34px);
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .role{
+    color: var(--amber);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .bio{
+    color: var(--text-dim);
+    font-family: var(--font-body);
+    font-size: 14px;
+    margin-top: 14px;
+    max-width: 56ch;
+  }
+
+  /* ---------- SEÇÃO LISTAGEM ---------- */
+  .section-label{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 56px 0 14px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+
+  .listing{
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .entry{
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 18px;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.15s ease, padding-left 0.15s ease;
+  }
+
+  .entry:last-child{ border-bottom: none; }
+
+  .entry:hover{
+    background: rgba(255,180,84,0.06);
+    padding-left: 28px;
+  }
+
+  .perm{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .entry-main .name{
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--text);
+  }
+
+  .entry:hover .name{ color: var(--amber); }
+
+  .entry-main .desc{
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 3px;
+  }
+
+  .goto{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--amber-dim);
+    white-space: nowrap;
+  }
+
+  .entry:hover .goto{ color: var(--amber); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top: 64px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  footer a:hover{ color: var(--amber); }
+
+  @media (max-width: 560px){
+    .entry{ grid-template-columns: 1fr; row-gap: 6px; }
+    .perm{ display:none; }
+    .goto{ justify-self: start; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="term">
+      <div class="term-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="term-title">scarface@kali: ~</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">scarface@kali:~$</span> <span class="type-out">whoami</span></div>
+        <div class="term-output">
+          <h1>Leonardo Sosnoski Medeiros</h1>
+          <div class="role">estudante de infraestrutura &amp; segurança</div>
+          <p class="bio">
+            Portfólio de estudos em servidores, redes e cibersegurança —
+            construído do zero pra aprender Docker, Nginx e Git na prática.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">~/projetos</div>
+
+    <div class="listing">
+      <a class="entry" href="servidor-apache.html">
+        <span class="perm">drwxr-xr-x</span>
+        <span class="entry-main">
+          <div class="name">servidores/</div>
+          <div class="desc">Apache, Nginx — configuração, deploy e comparação</div>
+        </span>
+        <span class="goto">abrir →</span>
+      </a>
+
+      <a class="entry" href="https://github.com/seu-link-2" target="_blank" rel="noopener">
+        <span class="perm">drwxr-xr-x</span>
+        <span class="entry-main">
+          <div class="name">ciberseguranca/</div>
+          <div class="desc">Laboratórios práticos e writeups de exercícios</div>
+        </span>
+        <span class="goto">github →</span>
+      </a>
+
+      <a class="entry" href="https://github.com/seu-link-3" target="_blank" rel="noopener">
+        <span class="perm">drwxr-xr-x</span>
+        <span class="entry-main">
+          <div class="name">redes/</div>
+          <div class="desc">Troubleshooting, diagnóstico e configuração de rede</div>
+        </span>
+        <span class="goto">github →</span>
+      </a>
+
+      <a class="entry" href="https://github.com/seu-link-4" target="_blank" rel="noopener">
+        <span class="perm">drwxr-xr-x</span>
+        <span class="entry-main">
+          <div class="name">linux-scripts/</div>
+          <div class="desc">Automação, shell scripts e administração de sistemas</div>
+        </span>
+        <span class="goto">github →</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>© 2026 — servido via nginx + docker</span>
+      <a href="https://github.com/seu-usuario" target="_blank" rel="noopener">github.com/seu-usuario</a>
+    </footer>
+
+  </div>
+</body>
+</html>
